@@ -110,4 +110,22 @@ def test_invalid_country_id(client):
     response = client.get("/country/abc")
 
     assert response.status_code == 404
-    assert b"Page Not Found" in response.data    
+    assert b"Page Not Found" in response.data
+
+def test_search_input_too_long(client):
+    long_search = "a" * 101
+
+    response = client.get("/countries", query_string={
+        "search": long_search
+    })
+
+    assert response.status_code == 400       
+
+def test_search_input_at_limit(client):
+    limit_search = "a" * 100
+
+    response = client.get("/countries", query_string={
+        "search": limit_search
+    })
+
+    assert response.status_code == 200    

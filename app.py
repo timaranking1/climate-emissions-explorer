@@ -27,7 +27,12 @@ def create_app(test_config=None):
 
     @app.route("/countries")
     def countries():
-        search = request.args.get("search", "").strip()
+        search = request.args.get("search", "")
+
+        if len(search) > 100:
+            return "Search input must not exceed 100 characters", 400
+
+        search = search.strip()
 
         if search:
             countries = Country.query.filter(
