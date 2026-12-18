@@ -3,3 +3,4 @@ Flask-SQLAlchemy
 pandas
 pytest
 gunicorn
+Werkzeug>=3.1.9
