@@ -44,7 +44,7 @@ def create_app(test_config=None):
 
     @app.route("/country/<int:country_id>")
     def country_detail(country_id):
-        country = Country.query.get_or_404(country_id)
+        country = db.get_or_404(Country, country_id)
 
         records = EmissionRecord.query.filter_by(
             country_id=country.id
@@ -88,8 +88,8 @@ def create_app(test_config=None):
         difference = None
 
         if country1_id and country2_id and selected_year:
-            country1 = Country.query.get(country1_id)
-            country2 = Country.query.get(country2_id)
+            country1 = db.session.get(Country, country1_id)
+            country2 = db.session.get(Country, country2_id)
 
             record1 = EmissionRecord.query.filter_by(
                 country_id=country1_id,
