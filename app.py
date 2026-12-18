@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request
 from extensions import db
 from models import Country, EmissionRecord
@@ -136,4 +137,4 @@ def create_app(test_config=None):
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1")
