@@ -140,3 +140,27 @@ def test_search_escapes_html(client):
     assert response.status_code == 200
     assert b"&lt;b&gt;Hello&lt;/b&gt;" in response.data
     assert b"<b>Hello</b>" not in response.data        
+
+def test_clickjacking_protection(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.headers.get("X-Frame-Options") == "DENY"    
+
+def test_mime_type_sniffing_protection(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.headers.get("X-Content-Type-Options") == "nosniff"  
+
+def test_content_security_policy(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+
+    csp = response.headers.get("Content-Security-Policy")
+
+    assert csp is not None
+    assert "default-src 'self'" in csp
+    assert "object-src 'none'" in csp
+    assert "frame-ancestors 'none'" in csp      

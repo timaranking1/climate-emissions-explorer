@@ -1,4 +1,5 @@
 import os
+from urllib import response
 from flask import Flask, render_template, request
 from extensions import db
 from models import Country, EmissionRecord
@@ -14,6 +15,17 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+
+    @app.after_request
+    def add_security_headers(response):
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            "object-src 'none'; "
+            "frame-ancestors 'none'"
+        )
+        return response
 
     @app.route("/")
     def index():
