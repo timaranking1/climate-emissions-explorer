@@ -99,3 +99,15 @@ def test_404_page(client):
 
     assert response.status_code == 404
     assert b"Page Not Found" in response.data
+
+def test_nonexistent_country(client):
+    response = client.get("/country/999")
+
+    assert response.status_code == 404
+    assert b"Page Not Found" in response.data
+
+def test_invalid_country_id(client):
+    response = client.get("/country/abc")
+
+    assert response.status_code == 404
+    assert b"Page Not Found" in response.data    
