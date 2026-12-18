@@ -128,4 +128,15 @@ def test_search_input_at_limit(client):
         "search": limit_search
     })
 
-    assert response.status_code == 200    
+    assert response.status_code == 200
+
+def test_search_escapes_html(client):
+    search_input = "<b>Hello</b>"
+
+    response = client.get("/countries", query_string={
+        "search": search_input
+    })
+
+    assert response.status_code == 200
+    assert b"&lt;b&gt;Hello&lt;/b&gt;" in response.data
+    assert b"<b>Hello</b>" not in response.data        
