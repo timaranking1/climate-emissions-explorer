@@ -1,38 +1,51 @@
 {% extends "base.html" %}
-
-{% block title %}Home - Climate Emissions Explorer{% endblock %}
-
 {% block content %}
-    <h2>Welcome</h2>
-
-    <p>
-        This Flask application explores CO₂ emissions data from an open data source.
-        The data is stored in a SQLite database using two linked tables: countries
-        and emission records.
-    </p>
-
-    <div class="summary-boxes">
-        <div class="summary-box">
-            <span>Total Countries</span>
-            <strong>{{ country_count }}</strong>
-        </div>
-
-        <div class="summary-box">
-            <span>Total Emission Records</span>
-            <strong>{{ record_count }}</strong>
-        </div>
+<section class="hero">
+    <h1>Explore CO₂ emissions</h1>
+    <p>Discover country trends and compare emissions over time.</p>
+    <form action="/countries" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+        <input type="search" name="search" maxlength="100" aria-label="Search for a country" placeholder="Search for a country">
+        <button aria-label="Search">→</button>
+    </form>
+</section>
+<div class="stats">
+    <div>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="8" ry="18"/><path d="M3 14H37M3 26H37"/></svg>
+        <span><b>{{ country_count|number(0) }}</b>Countries and territories</span>
     </div>
-
-    <h3>What can you do?</h3>
-
-    <ul>
-        <li>Browse countries included in the database.</li>
-        <li>View yearly CO₂ emission records for each country.</li>
-        <li>Compare two countries side by side for a selected year.</li>
-        <li>Understand how open data can be stored and displayed using Flask.</li>
-    </ul>
-
-    <p>
-        <a href="/countries">Start exploring countries</a>
-    </p>
+    <div>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 12L20 3L38 12L20 21ZM9 16L2 20L20 29L38 20L31 16M9 24L2 28L20 37L38 28L31 24"/></svg>
+        <span><b>{{ record_count|number(0) }}</b>Emission records</span>
+    </div>
+    <div>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="31" rx="5"/><path d="M3 15H37M11 2V10M29 2V10M12 22H13M20 22H21M28 22H29M12 29H13M20 29H21"/></svg>
+        <span><b>{{ first if first is not none else '—' }}{% if first != last %}–{{ last }}{% endif %}</b>Year range</span>
+    </div>
+</div>
+<section class="panel">
+    <div class="heading">
+        <h2>Country comparison {% if rows %}<small>{{ year }}</small>{% endif %}</h2>
+        <a href="{{ url_for('compare', country1=rows[0][0].id, country2=rows[1][0].id, year=year) if rows else '/compare' }}">Compare countries →</a>
+    </div>
+    {% if rows %}
+    <div class="scroll" tabindex="0" role="region" aria-label="Annual comparison">
+        <table>
+            <thead><tr><th>Country</th><th>CO₂ emissions (Mt)</th><th>Tonnes per person</th><th>Population</th></tr></thead>
+            <tbody>
+            {% for country, record in rows %}
+                <tr>
+                    <td><a href="/country/{{ country.id }}"><span class="flag {{ country.iso_code }}" aria-hidden="true"></span>{{ country.name }}</a></td>
+                    <td>{{ record.co2|number }}</td>
+                    <td>{{ record.co2_per_capita|number }}</td>
+                    <td>{{ record.population|number(0) }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No shared year is available for Nigeria and Ghana. <a href="/countries">Browse all countries</a></p>
+    {% endif %}
+</section>
 {% endblock %}

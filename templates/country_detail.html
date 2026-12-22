@@ -18,22 +18,23 @@
 
         <ul>
             <li>Year: {{ latest_record.year }}</li>
-            <li>CO₂ emissions: {{ latest_record.co2 }}</li>
-            <li>CO₂ per capita: {{ latest_record.co2_per_capita }}</li>
-            <li>Population: {{ latest_record.population }}</li>
-            <li>GDP: {{ latest_record.gdp }}</li>
+            <li>CO₂ emissions (Mt): {{ latest_record.co2|number }}</li>
+            <li>CO₂ per capita (t/person): {{ latest_record.co2_per_capita|number }}</li>
+            <li>Population: {{ latest_record.population|number(0) }}</li>
+            <li>GDP: {{ latest_record.gdp|number(0) }}</li>
         </ul>
     {% endif %}
 
     <h3>Yearly Records</h3>
 
     {% if records %}
-        <table border="1" cellpadding="6">
+        <div class="scroll" tabindex="0" role="region" aria-label="Emissions data">
+        <table>
             <thead>
                 <tr>
                     <th>Year</th>
-                    <th>CO₂</th>
-                    <th>CO₂ per capita</th>
+                    <th>CO₂ (Mt)</th>
+                    <th>CO₂ per capita (t/person)</th>
                     <th>Population</th>
                     <th>GDP</th>
                 </tr>
@@ -42,14 +43,15 @@
                 {% for record in records %}
                     <tr>
                         <td>{{ record.year }}</td>
-                        <td>{{ record.co2 }}</td>
-                        <td>{{ record.co2_per_capita }}</td>
-                        <td>{{ record.population }}</td>
-                        <td>{{ record.gdp }}</td>
+                        <td>{{ record.co2|number }}</td>
+                        <td>{{ record.co2_per_capita|number }}</td>
+                        <td>{{ record.population|number(0) }}</td>
+                        <td>{{ record.gdp|number(0) }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
+        </div>
     {% else %}
         <p>No emission records found for this country.</p>
     {% endif %}

@@ -163,4 +163,42 @@ def test_content_security_policy(client):
     assert csp is not None
     assert "default-src 'self'" in csp
     assert "object-src 'none'" in csp
-    assert "frame-ancestors 'none'" in csp      
+    assert "frame-ancestors 'none'" in csp
+
+
+def test_dashboard_uses_shared_year(client, app):
+    with app.app_context():
+        db.session.add(EmissionRecord(country_id=1, year=2021, co2=42))
+        db.session.commit()
+    page = client.get("/").get_data(as_text=True)
+    assert "2020–2021" in page
+    assert "<small>2020</small>" in page
+    assert "206,000,000" in page and "120.50" in page
+    assert "country1=1&amp;country2=2&amp;year=2020" in page
+
+
+def test_dashboard_missing_pair(client, app):
+    with app.app_context():
+        EmissionRecord.query.filter_by(country_id=2).delete()
+        db.session.commit()
+    assert b"No shared year" in client.get("/").data
+
+
+def test_dashboard_empty(client, app):
+    with app.app_context():
+        EmissionRecord.query.delete()
+        db.session.commit()
+    page = client.get("/")
+    assert page.status_code == 200
+    assert b"None" not in page.data
+
+
+def test_comparison_distinguishes_zero_and_missing(client, app):
+    with app.app_context():
+        record = EmissionRecord.query.filter_by(country_id=1).one()
+        record.gdp = None
+        record.co2_per_capita = 0
+        db.session.commit()
+    page = client.get("/compare?country1=1&country2=2&year=2020").data
+    assert b"Unavailable" in page and b">0.00<" in page
+    assert b"95.20 Mt" in page
