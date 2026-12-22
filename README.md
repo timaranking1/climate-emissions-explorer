@@ -182,7 +182,7 @@ Debug mode is disabled by default.
 
 ## Testing
 
-The application includes 14 automated tests covering:
+The application includes 18 automated tests covering:
 
 - Application routes and page rendering
 - Country searches and comparisons
