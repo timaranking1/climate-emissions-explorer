@@ -1,5 +1,4 @@
 import os
-from urllib import response
 from flask import Flask, render_template, request
 from extensions import db
 from models import Country, EmissionRecord
@@ -27,15 +26,41 @@ def create_app(test_config=None):
         )
         return response
 
+    @app.template_filter("number")
+    def number(value, places=2):
+        if value is None:
+            return "Unavailable"
+        return f"{value:,.{places}f}"
+
     @app.route("/")
     def index():
-        country_count = Country.query.count()
-        record_count = EmissionRecord.query.count()
+        first, last, total = db.session.query(
+            db.func.min(EmissionRecord.year),
+            db.func.max(EmissionRecord.year),
+            db.func.count(EmissionRecord.id),
+        ).one()
+
+        # Keep only years with data for both featured countries.
+        featured = (
+            db.session.query(Country, EmissionRecord)
+            .join(EmissionRecord, Country.id == EmissionRecord.country_id)
+            .filter(Country.iso_code.in_(("NGA", "GHA")), EmissionRecord.co2.isnot(None))
+        )
+        shared = (
+            featured.with_entities(EmissionRecord.year)
+            .group_by(EmissionRecord.year)
+            .having(db.func.count(db.distinct(Country.iso_code)) == 2)
+            .order_by(EmissionRecord.year.desc())
+            .first()
+        )
+        year = shared[0] if shared else None
+        rows = []
+        if shared:
+            rows = featured.filter(EmissionRecord.year == year).order_by(Country.iso_code.desc()).all()
 
         return render_template(
-            "index.html",
-            country_count=country_count,
-            record_count=record_count
+            "index.html", country_count=Country.query.count(), record_count=total,
+            first=first, last=last, year=year, rows=rows,
         )
 
     @app.route("/countries")

@@ -58,12 +58,13 @@
         <h3>Comparison for {{ selected_year }}</h3>
 
         {% if record1 and record2 %}
-            <table>
+            <div class="scroll" tabindex="0" role="region" aria-label="Emissions data">
+        <table>
                 <thead>
                     <tr>
                         <th>Country</th>
-                        <th>CO₂ emissions</th>
-                        <th>CO₂ per capita</th>
+                        <th>CO₂ emissions (Mt)</th>
+                        <th>CO₂ per capita (t/person)</th>
                         <th>Population</th>
                         <th>GDP</th>
                     </tr>
@@ -72,21 +73,22 @@
                 <tbody>
                     <tr>
                         <td>{{ country1.name }}</td>
-                        <td>{{ record1.co2 }}</td>
-                        <td>{{ record1.co2_per_capita }}</td>
-                        <td>{{ record1.population }}</td>
-                        <td>{{ record1.gdp }}</td>
+                        <td>{{ record1.co2|number }}</td>
+                        <td>{{ record1.co2_per_capita|number }}</td>
+                        <td>{{ record1.population|number(0) }}</td>
+                        <td>{{ record1.gdp|number(0) }}</td>
                     </tr>
 
                     <tr>
                         <td>{{ country2.name }}</td>
-                        <td>{{ record2.co2 }}</td>
-                        <td>{{ record2.co2_per_capita }}</td>
-                        <td>{{ record2.population }}</td>
-                        <td>{{ record2.gdp }}</td>
+                        <td>{{ record2.co2|number }}</td>
+                        <td>{{ record2.co2_per_capita|number }}</td>
+                        <td>{{ record2.population|number(0) }}</td>
+                        <td>{{ record2.gdp|number(0) }}</td>
                     </tr>
                 </tbody>
             </table>
+        </div>
 
             {% if difference is not none %}
                 <h4>CO₂ Difference</h4>
@@ -96,7 +98,7 @@
                     <strong>{{ country1.name }}</strong> and
                     <strong>{{ country2.name }}</strong> in
                     <strong>{{ selected_year }}</strong> was
-                    <strong>{{ difference }}</strong>.
+                    <strong>{{ difference|number }} Mt</strong>.
                 </p>
             {% endif %}
 

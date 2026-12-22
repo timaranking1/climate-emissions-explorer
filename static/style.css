@@ -1,176 +1,86 @@
-* {
-    box-sizing: border-box;
+* { box-sizing:border-box }
+body { margin:0; color:#14251d; background:linear-gradient(135deg,#f1f8f4,#e1f0e9); min-height:100vh; font:16px/1.5 system-ui,sans-serif }
+.wrap { width:min(92%,1280px); margin:auto }
+a { color:#074830; text-underline-offset:4px }
+a:hover { color:#14835c }
+:focus-visible { outline:3px solid #cb8816; outline-offset:3px }
+svg { width:44px; fill:none; stroke:#07502e; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none }
+header { background:white; border-bottom:1px solid #dce7e0; margin-bottom:clamp(20px,3vw,42px) }
+.bar,.brand,nav,.heading,.stats>div { display:flex; align-items:center }
+.bar,.heading { justify-content:space-between; flex-wrap:wrap; gap:12px }
+.brand { gap:12px; font-size:clamp(18px,2vw,28px); font-weight:750; letter-spacing:-.04em }
+header a { color:#082f1e; text-decoration:none }
+nav { gap:clamp(18px,3vw,42px) }
+nav a { padding:22px 0 18px; border-bottom:4px solid transparent }
+nav a[aria-current] { border-color:#074830; font-weight:700 }
+.hero { color:white; padding:clamp(32px,4vw,64px); border-radius:20px; background:#053c28 url(earth.svg) no-repeat 98% 41% / 41%; overflow:hidden }
+h1,h2 { font:700 clamp(34px,4.5vw,68px)/1.12 Georgia,serif; letter-spacing:-.04em; margin:0 }
+.hero p { margin:10px 0 32px; font-size:clamp(16px,1.56vw,23px); max-width:58% }
+form { background:#edf5f0; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:20px; border-radius:10px }
+form br { display:none }
+input,button,select { font:inherit; border:1px solid #a8bdb0; border-radius:7px; background:white; padding:10px; min-width:0; max-width:100% }
+button { cursor:pointer; color:white; background:#075036; border:0; padding-inline:20px }
+button:hover { background:#0c6949 }
+.hero form { padding:0 6px 0 19px; width:min(56%,550px); flex-wrap:nowrap; background:white }
+.hero input { flex:1; padding:16px 0; border:0; font-size:18px }
+.hero svg { width:23px }
+.hero button { font-size:29px; line-height:1; background:white; color:#063c26; padding:12px }
+.hero button:hover { background:#e1f0e9 }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); margin:36px 0 }
+.stats>div { justify-content:center; gap:20px; padding:0 12px }
+.stats>div+div { border-left:1px solid #b4ccc0 }
+.stats b { display:block; font-size:clamp(24px,3.1vw,43px); line-height:1.16; letter-spacing:-.045em; color:#052e1a }
+.panel { background:#fff; padding:clamp(18px,2.3vw,36px); border:1px solid #c8dacf; border-radius:18px }
+h2 { color:#092f1f; font-size:clamp(26px,2.4vw,36px) }
+h2 small { display:inline-block; font:700 16px system-ui; vertical-align:middle; padding:4px 12px; background:#d4f0d8; border-radius:32px; letter-spacing:0 }
+.heading { margin-bottom:22px }
+.heading a { font-weight:650 }
+.scroll { overflow-x:auto }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; white-space:nowrap }
+td,th { text-align:right; border-bottom:1px solid #dae4de; padding:15px 18px }
+td:first-child,th:first-child { text-align:left }
+th { background:#eff5f1 }
+td a { text-decoration:none; font-weight:550 }
+td a:hover { text-decoration:underline }
+.flag { display:inline-block; width:36px; height:24px; margin-right:14px; vertical-align:middle; border-radius:2px }
+.NGA { background:linear-gradient(90deg,#008751 33.33%,white 33.33% 66.67%,#008751 66.67%) }
+.GHA { background:linear-gradient(#ce1126 33.33%,#fcd116 33.33% 66.67%,#006b3f 66.67%); text-align:center }
+.GHA::after { content:"★"; display:block; color:black; font:10px/24px sans-serif }
+footer { padding:20px 0 36px; font-size:14px; color:#456052 }
+.country-list { columns:3 240px; padding:0; list-style:none }
+.country-list li { padding:8px 0; break-inside:avoid }
+hr { border:0; border-top:1px solid #dae4de; margin:24px 0 }
+@media(max-width:900px) {
+    .bar { flex-direction:column; padding-top:14px; gap:0 }
+    nav a { padding:12px 0 }
+    .stats>div { flex-direction:column; text-align:center; gap:6px; font-size:14px }
+    .stats svg { width:32px }
+    form:not([role]) { display:grid; grid-template-columns:minmax(0,1fr) }
 }
-
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f7f6;
-    color: #222;
-    line-height: 1.6;
+@media(max-width:650px) {
+    .brand svg { width:30px }
+    nav { font-size:14px; gap:16px }
+    .hero { padding:29px 20px 22px; background-image:linear-gradient(90deg,#053c28 25%,rgba(5,60,40,.68)),url(earth.svg); background-size:cover,67%; background-position:center,155% -15px }
+    .hero p { max-width:95%; margin-bottom:20px }
+    .hero form { width:100%; padding-left:12px; gap:7px }
+    .hero input { font-size:16px; padding:12px 0 }
+    .hero button { padding:7px }
+    .stats { grid-template-columns:1fr 1fr 1.12fr; margin:22px 0 }
+    .stats>div { padding:0 3px; font-size:12px }
+    .stats b { font-size:clamp(16px,4.9vw,24px) }
+    td,th { padding:12px; font-size:14px }
+    .dashboard table,.dashboard tbody { display:block }
+    .dashboard thead { position:absolute; clip-path:inset(100%); width:1px; overflow:hidden }
+    .dashboard tr { display:block; margin-top:14px }
+    .dashboard td { display:flex; justify-content:space-between; padding:8px 0 }
+    .dashboard td:first-child { font-size:17px }
+    .dashboard td:nth-child(2)::before { content:"CO₂ emissions (Mt)" }
+    .dashboard td:nth-child(3)::before { content:"Tonnes per person" }
+    .dashboard td:nth-child(4)::before { content:"Population" }
 }
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.site-header {
-    background: #173f35;
-    color: white;
-    padding: 24px 0;
-}
-
-.site-header h1 {
-    margin: 0 0 12px 0;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    margin-right: 18px;
-    font-weight: bold;
-}
-
-.nav-links a:hover {
-    text-decoration: underline;
-}
-
-.page-content {
-    background: white;
-    margin-top: 24px;
-    margin-bottom: 24px;
-    padding: 28px;
-    border-radius: 10px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-}
-
-.site-footer {
-    background: #173f35;
-    color: white;
-    padding: 16px 0;
-    font-size: 14px;
-}
-
-h2, h3, h4 {
-    color: #173f35;
-}
-
-a {
-    color: #176f5c;
-}
-
-a:hover {
-    color: #0f4d40;
-}
-
-form {
-    margin: 20px 0;
-    padding: 18px;
-    background: #eef5f3;
-    border-radius: 8px;
-}
-
-input,
-select,
-button {
-    padding: 9px;
-    margin-top: 6px;
-    font-size: 15px;
-}
-
-input,
-select {
-    border: 1px solid #bbb;
-    border-radius: 5px;
-    min-width: 220px;
-}
-
-button {
-    background: #176f5c;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #0f4d40;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 18px;
-    font-size: 14px;
-}
-
-th {
-    background: #173f35;
-    color: white;
-    text-align: left;
-}
-
-th,
-td {
-    padding: 10px;
-    border: 1px solid #ddd;
-}
-
-tr:nth-child(even) {
-    background: #f6f6f6;
-}
-
-.summary-boxes {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-.summary-box {
-    flex: 1;
-    min-width: 220px;
-    background: #eef5f3;
-    padding: 18px;
-    border-radius: 8px;
-    border-left: 5px solid #176f5c;
-}
-
-.summary-box strong {
-    display: block;
-    font-size: 28px;
-    color: #173f35;
-}
-
-.country-list {
-    columns: 2;
-    list-style-type: none;
-    padding-left: 0;
-}
-
-.country-list li {
-    margin-bottom: 8px;
-}
-
-.message {
-    background: #fff8df;
-    border-left: 5px solid #d6a800;
-    padding: 12px;
-    border-radius: 6px;
-}
-
-@media (max-width: 700px) {
-    .country-list {
-        columns: 1;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    .page-content {
-        padding: 18px;
-    }
+@media(min-width:901px) {
+    form[action="/compare"] { display:grid; grid-template-columns:1fr 1fr 0.7fr auto; gap:6px 16px }
+    form[action="/compare"] select { grid-row:2 }
+    form[action="/compare"] label { grid-row:1; font-weight:600 }
+    form[action="/compare"] button { grid-row:2; grid-column:4 }
 }
